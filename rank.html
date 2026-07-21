@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeNProfit - Certification & Leaderboard Portal</title>
+  
+  <!-- DEVELOPER CREDIT METADATA -->
+  <!-- AUTHOR: Yash Jadhav -->
+  <!-- PROJECT: CodeNProfit Certification & Leaderboard Page -->
+  
+  <style>
+    /* ==========================================================
+       CODENPROFIT NEO-BRUTALISM THEME (CSS)
+       ========================================================== */
+    :root {
+      --purple: #6320EE;
+      --purple-hover: #4F14C7;
+      --lime: #CCFF00;
+      --yellow: #FFF500;
+      --bg-dots: #F4F4F0;
+      --black: #000000;
+      --white: #FFFFFF;
+      --border-width: 3px;
+      --shadow-offset: 4px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dots);
+      background-image: radial-gradient(#bbb 1.2px, transparent 1.2px);
+      background-size: 18px 18px;
+      color: var(--black);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Outer Container Frame */
+    .app-frame {
+      max-width: 1200px;
+      margin: 20px auto;
+      width: 95%;
+      background: var(--white);
+      border: var(--border-width) solid var(--black);
+      box-shadow: 6px 6px 0px var(--black);
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      border-bottom: var(--border-width) solid var(--black);
+      background: var(--white);
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--black);
+    }
+
+    .brand-icon {
+      background: var(--lime);
+      border: var(--border-width) solid var(--black);
+      padding: 4px 10px;
+      font-weight: 900;
+      box-shadow: 2px 2px 0px var(--black);
+    }
+
+    .brand-text span {
+      color: var(--purple);
+    }
+
+    /* Navigation Links */
+    .nav-options {
+      display: none;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-tab-btn {
+      background: var(--white);
+      color: var(--black);
+      border: var(--border-width) solid var(--black);
+      padding: 8px 16px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--black);
+      transition: all 0.1s ease;
+    }
+
+    .nav-tab-btn.active {
+      background: var(--lime);
+      box-shadow: 1px 1px 0px var(--black);
+      transform: translate(2px, 2px);
+    }
+
+    .nav-tab-btn:hover:not(.active) {
+      background: var(--yellow);
+    }
+
+    .user-badge {
+      background: var(--yellow);
+      border: var(--border-width) solid var(--black);
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 3px 3px 0px var(--black);
+      text-transform: uppercase;
+    }
+
+    .btn-brutal {
+      background: var(--purple);
+      color: var(--white);
+      border: var(--border-width) solid var(--black);
+      padding: 10px 20px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--black);
+      transition: all 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-brutal:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--black);
+    }
+
+    .btn-brutal:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--black);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: var(--black);
+    }
+
+    /* Views */
+    .view-page {
+      display: none;
+      padding: 40px;
+      flex-grow: 1;
+    }
+
+    .view-page.active {
+      display: block;
+    }
+
+    /* Auth Layout */
+    .auth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (max-width: 850px) {
+      .auth-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-title {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .highlight-lime {
+      background: var(--lime);
+      padding: 2px 10px;
+      border: 2px solid var(--black);
+      display: inline-block;
+    }
+
+    .highlight-purple {
+      background: var(--purple);
+      color: var(--white);
+      padding: 2px 10px;
+      border: 2px solid var(--black);
+      display: inline-block;
+    }
+
+    .feature-card {
+      border: var(--border-width) solid var(--black);
+      padding: 15px 20px;
+      margin-bottom: 15px;
+      box-shadow: 4px 4px 0px var(--black);
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .feature-icon {
+      background: var(--lime);
+      border: 2px solid var(--black);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .auth-card {
+      border: var(--border-width) solid var(--black);
+      padding: 30px;
+      background: var(--white);
+      box-shadow: 6px 6px 0px var(--black);
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      font-weight: 800;
+      border: var(--border-width) solid var(--black);
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 3px 3px 0px var(--black);
+    }
+
+    .auth-tab.active {
+      background: var(--purple);
+      color: var(--white);
+    }
+
+    .auth-tab.inactive {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .form-group label span.lowercase-text {
+      text-transform: none !important;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 1rem;
+      border: var(--border-width) solid var(--black);
+      background: var(--white);
+      outline: none;
+      font-weight: 600;
+      box-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+    }
+
+    .form-control:focus {
+      box-shadow: 4px 4px 0px var(--black);
+      background: #FFFDF0;
+    }
+
+    /* Password Container with Eye Button */
+    .password-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-container .form-control {
+      padding-right: 45px;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      user-select: none;
+      padding: 5px;
+    }
+
+    .alert-box {
+      border: var(--border-width) solid var(--black);
+      padding: 12px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: none;
+      box-shadow: 3px 3px 0px var(--black);
+    }
+
+    .alert-error {
+      background: #FF6B6B;
+      color: var(--white);
+    }
+
+    .alert-success {
+      background: var(--lime);
+      color: var(--black);
+    }
+
+    /* Dashboard Layout */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    @media (max-width: 850px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-card {
+      border: var(--border-width) solid var(--black);
+      padding: 25px;
+      background: var(--white);
+      box-shadow: 6px 6px 0px var(--black);
+      margin-bottom: 25px;
+    }
+
+    .section-header {
+      font-size: 1.5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      border-bottom: 3px solid var(--black);
+      padding-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Uploaded Items List UI */
+    .uploaded-item-card {
+      border: 2px solid var(--black);
+      padding: 12px 15px;
+      background: #FAFAFA;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 3px 3px 0px var(--black);
+    }
+
+    .status-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border: 1.5px solid #000;
+      margin-left: 6px;
+      display: inline-block;
+      background: var(--lime);
+    }
+
+    .view-cert-btn {
+      background: var(--lime);
+      border: 2px solid var(--black);
+      padding: 5px 12px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--black);
+      color: var(--black);
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .view-cert-btn:hover {
+      background: var(--yellow);
+    }
+
+    /* Leaderboard Table */
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    .leaderboard-table th {
+      background: var(--black);
+      color: var(--white);
+      padding: 12px;
+      text-align: left;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      border: 2px solid var(--black);
+    }
+
+    .leaderboard-table td {
+      padding: 12px;
+      border: 2px solid var(--black);
+      font-weight: 700;
+    }
+
+    .leaderboard-table tr:nth-child(even) {
+      background: #F9F9F5;
+    }
+
+    .rank-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 2px solid var(--black);
+      font-weight: 900;
+      font-size: 0.9rem;
+      box-shadow: 2px 2px 0px var(--black);
+    }
+
+    .rank-1 { background: var(--yellow); }
+    .rank-2 { background: #E0E0E0; }
+    .rank-3 { background: #FFD1A4; }
+    .rank-other { background: var(--white); }
+
+    .my-row {
+      background: #EFF6FF !important;
+      border: 3px solid var(--purple) !important;
+    }
+
+    .cert-badge {
+      background: var(--lime);
+      border: 2px solid var(--black);
+      padding: 2px 8px;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    /* MODAL POPUP STYLES */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border: var(--border-width) solid var(--black);
+      box-shadow: 8px 8px 0px var(--black);
+      width: 90%;
+      max-width: 700px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #000;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 350px;
+      background: #EEE;
+      border: 2px solid #000;
+    }
+
+    .modal-body img {
+      max-width: 100%;
+      max-height: 450px;
+    }
+
+    .modal-body iframe {
+      width: 100%;
+      height: 450px;
+      border: none;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: var(--border-width) solid var(--black);
+      padding: 20px 30px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: var(--white);
+      margin-top: auto;
+    }
+
+    /* DEVELOPER WATERMARK BADGE (SMALL & COMPACT) */
+    .developer-watermark {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      background: var(--yellow);
+      border: 2px solid var(--black);
+      padding: 4px 8px;
+      font-weight: 800;
+      font-size: 0.7rem;
+      box-shadow: 2px 2px 0px var(--black);
+      z-index: 9999;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+
+    .developer-watermark span {
+      color: var(--purple);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DEVELOPER WATERMARK BADGE -->
+  <div class="developer-watermark">
+    👨‍💻 DEVELOPED BY: <span>Yash Jadhav</span>
+  </div>
+
+  <div class="app-frame">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <a href="#" class="brand-logo">
+        <span class="brand-icon">&lt;/&gt;</span>
+        <span class="brand-text">CODEN<span>PROFIT</span></span>
+      </a>
+
+      <!-- Navigation Links -->
+      <div id="nav-options" class="nav-options">
+        <button id="nav-btn-certs" class="nav-tab-btn active" onclick="switchInnerPage('certifications')">📄 CERTIFICATIONS</button>
+        <button id="nav-btn-leaderboard" class="nav-tab-btn" onclick="switchInnerPage('leaderboard')">🏆 LEADERBOARD</button>
+      </div>
+
+      <!-- User Auth Badge & Logout/Back Buttons -->
+      <div id="nav-user" style="display: none; align-items: center; gap: 10px;">
+        <span class="user-badge" id="user-display-tag">USER ID: ---</span>
+        <button class="btn-brutal btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="goBackToLogin()">⬅️ BACK TO LOGIN</button>
+      </div>
+    </header>
+
+    <!-- MAIN VIEW 1: SIGN IN / SIGN UP -->
+    <div id="auth-view" class="view-page active">
+      <div class="auth-grid">
+        
+        <!-- Left Side Hero -->
+        <div>
+          <h1 class="hero-title">
+            WHERE <span class="highlight-lime">CODE</span><br>
+            MEETS <span class="highlight-purple">PROFIT</span>
+          </h1>
+          <p style="font-weight: 700; font-size: 1.1rem; margin-bottom: 25px; line-height: 1.5;">
+            Sign in first to register your certificates and start ranking on the global leaderboard!
+          </p>
+
+          <div class="feature-card">
+            <div class="feature-icon">&lt;/&gt;</div>
+            <div>
+              <div style="font-weight: 900; text-transform: uppercase;">VERIFIED CERTIFICATIONS</div>
+              <div style="font-size: 0.85rem; font-weight: 600; color: #555;">Upload credentials to get your unique candidate ID.</div>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🏆</div>
+            <div>
+              <div style="font-weight: 900; text-transform: uppercase;">DYNAMIC RANKING</div>
+              <div style="font-size: 0.85rem; font-weight: 600; color: #555;">Compete for top positions with your achievements.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side Auth Form Card -->
+        <div>
+          <div class="auth-card">
+            <div class="auth-tabs">
+              <div id="tab-signin" class="auth-tab active" onclick="switchAuthMode('signin')">SIGN IN</div>
+              <div id="tab-signup" class="auth-tab inactive" onclick="switchAuthMode('signup')">CREATE ACCOUNT</div>
+            </div>
+
+            <div id="auth-alert" class="alert-box alert-error"></div>
+
+            <form id="auth-form" onsubmit="handleAuth(event)">
+              <div class="form-group" id="name-field-group" style="display: none;">
+                <label>FULL NAME</label>
+                <input type="text" id="auth-name" class="form-control" placeholder="e.g. Yash Jadhav">
+              </div>
+
+              <div class="form-group">
+                <label>EMAIL ADDRESS</label>
+                <input type="email" id="auth-email" class="form-control" placeholder="you@company.com" required>
+              </div>
+
+              <!-- Password Field with Lowercase Default Hint -->
+              <div class="form-group">
+                <label>PASSWORD <span class="lowercase-text">(default: intern2026)</span></label>
+                <div class="password-container">
+                  <input type="password" id="auth-password" class="form-control" placeholder="••••••••" required>
+                  <button type="button" class="eye-btn" onclick="togglePasswordVisibility()" title="Toggle Password">👁️</button>
+                </div>
+              </div>
+
+              <button type="submit" id="auth-submit-btn" class="btn-brutal" style="width: 100%; margin-top: 10px;">
+                SIGN IN &rarr;
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MAIN VIEW 2: INSIDE DASHBOARD -->
+    <div id="dashboard-view" class="view-page">
+      
+      <!-- Back to Login Button -->
+      <div style="margin-bottom: 20px;">
+        <button class="nav-tab-btn" onclick="goBackToLogin()" style="background: var(--yellow);">
+          ⬅️ BACK TO LOGIN PAGE
+        </button>
+      </div>
+
+      <!-- SUB-TAB 1: CERTIFICATIONS UPLOAD -->
+      <div id="sub-certifications">
+        <div class="dashboard-grid">
+          
+          <!-- Upload Form -->
+          <div class="section-card">
+            <div class="section-header">
+              <span>📜 UPLOAD CERTIFICATE</span>
+            </div>
+
+            <div id="upload-alert" class="alert-box"></div>
+
+            <form onsubmit="handleUpload(event)">
+              <div class="form-group">
+                <label>APPLICANT UNIQUE USER ID</label>
+                <input type="text" id="cert-user-id" class="form-control" style="background: var(--yellow); font-weight: 800;" readonly>
+              </div>
+
+              <div class="form-group">
+                <label>CERTIFICATE NAME / TITLE</label>
+                <input type="text" id="cert-title" class="form-control" placeholder="e.g. Full Stack Web Development" required>
+              </div>
+
+              <div class="form-group">
+                <label>ISSUING ORGANISATION</label>
+                <input type="text" id="cert-org" class="form-control" placeholder="e.g. Coursera / CodeNProfit" required>
+              </div>
+
+              <div class="form-group">
+                <label>UPLOAD DOCUMENT (PDF / IMAGE)</label>
+                <input type="file" id="cert-file" class="form-control" accept="image/*,.pdf" required>
+              </div>
+
+              <button type="submit" class="btn-brutal btn-lime" style="width: 100%; margin-top: 10px;">
+                APPLY FOR LEADERBOARD 🚀
+              </button>
+            </form>
+          </div>
+
+          <!-- User Scoreboard Card & Uploaded Certificates List -->
+          <div>
+            <div class="section-card" style="background: var(--yellow);">
+              <div style="font-weight: 900; font-size: 1.2rem; text-transform: uppercase; margin-bottom: 12px; border-bottom: 2px solid #000; padding-bottom: 8px;">
+                ⚡ YOUR SCOREBOARD
+              </div>
+              <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1rem; margin-top: 10px;">
+                <span>TOTAL CERTIFICATES:</span>
+                <span id="stat-certs" style="font-size: 1.3rem;">0</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1rem; margin-top: 8px;">
+                <span>TOTAL POINTS:</span>
+                <span id="stat-points" style="font-size: 1.3rem; color: var(--purple);">0 PTS</span>
+              </div>
+            </div>
+
+            <!-- Uploaded Certificates List with PREVIEW & ORIGINAL PDF DOWNLOAD -->
+            <div class="section-card">
+              <h4 style="font-weight: 900; margin-bottom: 12px; border-bottom: 2px solid #000; padding-bottom: 6px;">
+                📁 YOUR UPLOADED CERTIFICATES
+              </h4>
+              <div id="uploaded-certs-list">
+                <p style="font-size: 0.85rem; font-weight: 700; color: #666;">No certificates uploaded yet.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SUB-TAB 2: LEADERBOARD PAGE -->
+      <div id="sub-leaderboard" style="display: none;">
+        <div class="section-card">
+          <div class="section-header">
+            <span>🏆 OFFICIAL CERTIFICATION LEADERBOARD</span>
+            <span style="font-size: 0.8rem; background: var(--lime); padding: 4px 10px; border: 2px solid #000;">LIVE UPDATED</span>
+          </div>
+
+          <!-- Live Search Bar -->
+          <div style="margin-bottom: 20px;">
+            <input type="text" id="search-leaderboard" class="form-control" placeholder="🔍 Search Candidate by Name or User ID..." onkeyup="filterLeaderboard()">
+          </div>
+
+          <p style="font-weight: 700; font-size: 0.95rem; margin-bottom: 20px; color: #333;">
+            Candidates are ranked dynamically based on total verified certificates submitted.
+          </p>
+
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>RANK</th>
+                <th>USER ID</th>
+                <th>CANDIDATE NAME</th>
+                <th>CERTIFICATES</th>
+                <th>POINTS SCORE</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody">
+              <!-- Dynamically populated rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MODAL PREVIEW POPUP WINDOW -->
+    <div id="cert-modal" class="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="modal-title" style="font-weight: 900; text-transform: uppercase;">📜 CERTIFICATE PREVIEW</h3>
+          <button class="nav-tab-btn" onclick="closeModal()" style="background: #FF6B6B; color: #fff;">❌ CLOSE</button>
+        </div>
+        <div class="modal-body" id="modal-content">
+          <!-- Image or PDF rendered here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      CODENPROFIT &copy; 2026 — INDIA'S FIRST B2S MARKETPLACE | ALL RIGHTS RESERVED
+    </footer>
+  </div>
+
+  <!-- ==========================================================
+       JAVASCRIPT LOGIC
+       ========================================================== -->
+  <script>
+    console.log(
+      "%c 🚀 DEVELOPED & DESIGNED BY: Yash Jadhav %c CodeNProfit Frontend Module ",
+      "background: #6320EE; color: #CCFF00; font-size: 14px; font-weight: bold; padding: 6px; border: 2px solid #000;",
+      "background: #FFF500; color: #000; font-size: 14px; font-weight: bold; padding: 6px; border: 2px solid #000;"
+    );
+
+    // Initial Seed Data with LocalStorage
+    const defaultUsers = [
+      { id: "CP-9102", name: "Yash", email: "yash@gmail.com", certCount: 5, certs: [] },
+      { id: "CP-8491", name: "Viraj", email: "viraj@gmail.com", certCount: 4, certs: [] },
+      { id: "CP-7310", name: "Sanket", email: "sanket@gmail.com", certCount: 2, certs: [] }
+    ];
+
+    let usersList = JSON.parse(localStorage.getItem('cnp_users')) || defaultUsers;
+    let currentUser = null;
+    let authMode = "signin";
+
+    function saveToStorage() {
+      localStorage.setItem('cnp_users', JSON.stringify(usersList));
+    }
+
+    function goBackToLogin() {
+      currentUser = null;
+      document.getElementById('dashboard-view').classList.remove('active');
+      document.getElementById('auth-view').classList.add('active');
+      
+      document.getElementById('nav-options').style.display = 'none';
+      document.getElementById('nav-user').style.display = 'none';
+      
+      document.getElementById('auth-form').reset();
+    }
+
+    function switchInnerPage(tabName) {
+      const subCert = document.getElementById('sub-certifications');
+      const subLb = document.getElementById('sub-leaderboard');
+      const btnCert = document.getElementById('nav-btn-certs');
+      const btnLb = document.getElementById('nav-btn-leaderboard');
+
+      if (tabName === 'leaderboard') {
+        subCert.style.display = 'none';
+        subLb.style.display = 'block';
+        btnCert.classList.remove('active');
+        btnLb.classList.add('active');
+        renderLeaderboard();
+      } else {
+        subLb.style.display = 'none';
+        subCert.style.display = 'block';
+        btnLb.classList.remove('active');
+        btnCert.classList.add('active');
+      }
+    }
+
+    function togglePasswordVisibility() {
+      const passwordInput = document.getElementById('auth-password');
+      passwordInput.type = (passwordInput.type === 'password') ? 'text' : 'password';
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const tabSignin = document.getElementById('tab-signin');
+      const tabSignup = document.getElementById('tab-signup');
+      const nameGroup = document.getElementById('name-field-group');
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      if (mode === 'signup') {
+        tabSignup.className = 'auth-tab active';
+        tabSignin.className = 'auth-tab inactive';
+        nameGroup.style.display = 'block';
+        submitBtn.innerHTML = 'CREATE ACCOUNT &rarr;';
+      } else {
+        tabSignin.className = 'auth-tab active';
+        tabSignup.className = 'auth-tab inactive';
+        nameGroup.style.display = 'none';
+        submitBtn.innerHTML = 'SIGN IN &rarr;';
+      }
+    }
+
+    function handleAuth(event) {
+      event.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value.trim();
+      const name = document.getElementById('auth-name').value.trim();
+      const alertBox = document.getElementById('auth-alert');
+
+      if (password !== "intern2026") {
+        showAlert(alertBox, "Incorrect password! Password must be 'intern2026'.", "error");
+        return;
+      }
+
+      if (authMode === 'signup') {
+        if (!name) {
+          showAlert(alertBox, "Please enter your full name.", "error");
+          return;
+        }
+        const uniqueId = "CP-" + Math.floor(1000 + Math.random() * 9000);
+        currentUser = { id: uniqueId, name: name, email: email, certCount: 0, certs: [] };
+        usersList.push(currentUser);
+      } else {
+        let existing = usersList.find(u => u.email.toLowerCase() === email.toLowerCase());
+        if (existing) {
+          currentUser = existing;
+          if (!currentUser.certs) currentUser.certs = [];
+        } else {
+          const uniqueId = "CP-" + Math.floor(1000 + Math.random() * 9000);
+          const userName = name || email.split('@')[0];
+          currentUser = { id: uniqueId, name: userName, email: email, certCount: 0, certs: [] };
+          usersList.push(currentUser);
+        }
+      }
+
+      saveToStorage();
+
+      document.getElementById('auth-view').classList.remove('active');
+      document.getElementById('dashboard-view').classList.add('active');
+      
+      document.getElementById('nav-options').style.display = 'flex';
+      document.getElementById('nav-user').style.display = 'flex';
+      
+      document.getElementById('user-display-tag').innerText = `${currentUser.name} (${currentUser.id})`;
+      document.getElementById('cert-user-id').value = currentUser.id;
+
+      switchInnerPage('certifications');
+      updateUserStats();
+      renderUploadedCertsList();
+      renderLeaderboard();
+    }
+
+    function handleUpload(event) {
+      event.preventDefault();
+      const title = document.getElementById('cert-title').value;
+      const org = document.getElementById('cert-org').value;
+      const fileInput = document.getElementById('cert-file');
+      const alertBox = document.getElementById('upload-alert');
+
+      if (title && org && fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+          const fileDataUrl = e.target.result; // Stores PDF/Image in Base64 for original download
+
+          currentUser.certCount += 1;
+          currentUser.certs.push({
+            title: title,
+            org: org,
+            url: fileDataUrl,
+            fileName: file.name,
+            fileType: file.type
+          });
+          
+          saveToStorage();
+          showAlert(alertBox, "🎉 Certificate uploaded and verified! Rank updated.", "success");
+
+          document.getElementById('cert-title').value = '';
+          document.getElementById('cert-org').value = '';
+          document.getElementById('cert-file').value = '';
+
+          updateUserStats();
+          renderUploadedCertsList();
+          renderLeaderboard();
+        };
+
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Render Student's Uploaded Certificates with Preview & Original Download Button
+    function renderUploadedCertsList() {
+      const container = document.getElementById('uploaded-certs-list');
+      if (!currentUser || !currentUser.certs || currentUser.certs.length === 0) {
+        container.innerHTML = `<p style="font-size: 0.85rem; font-weight: 700; color: #666;">No certificates uploaded yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      currentUser.certs.forEach((cert) => {
+        const card = document.createElement('div');
+        card.className = 'uploaded-item-card';
+        card.innerHTML = `
+          <div>
+            <div style="font-weight: 900; font-size: 0.95rem;">📜 ${cert.title} <span class="status-badge">VERIFIED ✓</span></div>
+            <div style="font-size: 0.8rem; font-weight: 700; color: #555;">${cert.org}</div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="view-cert-btn" onclick="openModal('${cert.title}', '${cert.url}', '${cert.fileType}')">👁️ PREVIEW</button>
+            <a href="${cert.url}" download="${cert.fileName || 'Certificate.pdf'}" class="view-cert-btn" style="background: var(--yellow);">📥 DOWNLOAD</a>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /* Modal Popup Logic */
+    function openModal(title, url, fileType) {
+      const modal = document.getElementById('cert-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-content');
+
+      modalTitle.innerText = "📜 " + title;
+      if (fileType && fileType.includes('pdf')) {
+        modalBody.innerHTML = `<iframe src="${url}"></iframe>`;
+      } else {
+        modalBody.innerHTML = `<img src="${url}" alt="Certificate Preview">`;
+      }
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('cert-modal').style.display = 'none';
+    }
+
+    function updateUserStats() {
+      if (!currentUser) return;
+      document.getElementById('stat-certs').innerText = currentUser.certCount;
+      document.getElementById('stat-points').innerText = (currentUser.certCount * 100) + " PTS";
+    }
+
+    /* Dynamic Leaderboard Rendering */
+    function renderLeaderboard() {
+      usersList.sort((a, b) => b.certCount - a.certCount);
+
+      const tbody = document.getElementById('leaderboard-tbody');
+      tbody.innerHTML = '';
+
+      usersList.forEach((u, index) => {
+        const rank = index + 1;
+        let rankBadge = `<span class="rank-pill rank-other">#${rank}</span>`;
+        if (rank === 1) rankBadge = `<span class="rank-pill rank-1">🥇 1ST RANK</span>`;
+        else if (rank === 2) rankBadge = `<span class="rank-pill rank-2">🥈 2ND RANK</span>`;
+        else if (rank === 3) rankBadge = `<span class="rank-pill rank-3">🥉 3RD RANK</span>`;
+
+        const isMe = currentUser && u.id === currentUser.id;
+        const rowClass = isMe ? 'my-row' : '';
+
+        const tr = document.createElement('tr');
+        tr.className = rowClass;
+        tr.innerHTML = `
+          <td>${rankBadge}</td>
+          <td style="font-family: monospace;">${u.id}</td>
+          <td>${u.name} ${isMe ? '<span style="color:var(--purple); font-size:0.75rem;">(YOU)</span>' : ''}</td>
+          <td><span class="cert-badge">${u.certCount} CERTS</span></td>
+          <td style="font-weight: 900; color: var(--purple);">${u.certCount * 100} PTS</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    /* Live Search Filter */
+    function filterLeaderboard() {
+      const input = document.getElementById('search-leaderboard').value.toLowerCase();
+      const rows = document.querySelectorAll('#leaderboard-tbody tr');
+
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(input) ? '' : 'none';
+      });
+    }
+
+    function showAlert(element, message, type) {
+      element.innerText = message;
+      element.style.display = 'block';
+      element.className = `alert-box alert-${type}`;
+      setTimeout(() => { element.style.display = 'none'; }, 4000);
+    }
+  </script>
+</body>
+</html>
