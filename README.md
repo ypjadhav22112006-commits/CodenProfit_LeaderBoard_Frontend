@@ -2,8 +2,8 @@
 
 🌐 Live Demo
 
-🔗 AWS Hosted Application:
-"(https://mybucket-yash2006.s3.ap-south-1.amazonaws.com/rank.html)"
+🔗 codenProfit's LeaderBoard Frontend Hosted Page:-
+"https://mybucket-yash2006.s3.ap-south-1.amazonaws.com/lead.html"
 
 📖 Overview
 
